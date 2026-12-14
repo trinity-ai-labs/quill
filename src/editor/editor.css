@@ -134,6 +134,8 @@
   flex-shrink: 0;
   max-height: 30%;
   overflow-y: auto;
+  /* room for the 2px focus ring + 2px offset, which the scroller would clip */
+  padding: var(--spacing-1);
   gap: var(--spacing-2);
   margin-top: var(--spacing-2);
 }

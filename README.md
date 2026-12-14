@@ -1,33 +1,31 @@
-# quill
+# Quill
 
-Quill is a browser notes app. You write markdown, see it rendered beside the editor, and keep your notes in the browser's local storage. Notes can be tagged, searched, archived and exported as a zip, and the theme can be toggled between light and dark. The app is a Vite + TypeScript project served under `/quill/`.
+Quill is a calm, client-side Markdown notes app. You write Markdown, see it rendered beside the editor, and your notes stay in the browser's localStorage. There is no backend and no account. Rendering uses markdown-it with CommonMark rules and raw HTML escaped. Notes can also be tagged, searched, archived and exported as a ZIP, and the theme switches between light and dark.
 
-## Usage
+![Quill](docs/screenshot.png)
+
+## Live site
+
+<https://trinity-ai-labs.github.io/quill/>
+
+## Run it
 
 ```sh
-pnpm install
-pnpm dev      # dev server
-pnpm build    # typecheck, then production build into dist/
-pnpm test     # vitest run
+pnpm install   # install dependencies
+pnpm dev       # dev server
+pnpm build     # typecheck, then production build into dist/
+pnpm test      # vitest run
+pnpm check     # format check, lint and typecheck
+pnpm probe     # build, serve, and run the browser journey probe
 ```
 
-The shell fits the viewport: a sidebar of compact note rows (title truncated with the full title in a tooltip, compact tags), an editor, and a preview with a hint. The app ships a `favicon.svg`.
+`pnpm probe` needs a Chromium binary: `CHROME=/path/to/chromium pnpm probe [screenshot dir]` (falls back to `TRINITY_CHROMIUM_PATH`; exits 2 with a usage message when neither is set).
 
-## Scripts
+Other scripts: `pnpm preview` serves the build, `pnpm lint` runs `eslint .`, `pnpm typecheck` runs `tsc --noEmit`, and `pnpm format:check` runs `prettier --check .`.
 
-| Command             | What it does                                                                                |
-| ------------------- | ------------------------------------------------------------------------------------------- |
-| `pnpm dev`          | dev server                                                                                  |
-| `pnpm build`        | typecheck, then production build into `dist/`                                               |
-| `pnpm preview`      | serve the build                                                                             |
-| `pnpm test`         | vitest run                                                                                  |
-| `pnpm lint`         | `eslint .`                                                                                  |
-| `pnpm typecheck`    | `tsc --noEmit`                                                                              |
-| `pnpm format:check` | `prettier --check .`                                                                        |
-| `pnpm check`        | format check, lint and typecheck in order                                                   |
-| `pnpm probe`        | build, serve with `vite preview`, run `probes/select-mode.mjs` in Chromium, stop the server |
+## Design
 
-`pnpm probe` needs a Chromium binary: `CHROME=/path/to/chromium pnpm probe [screenshot dir]` (falls back to `TRINITY_CHROMIUM_PATH`; exits 2 with a usage message when neither is set). It exits with the probe's exit code. Not run here: the sandbox blocks loopback connections.
+Colours, type and spacing are defined in [DESIGN.md](DESIGN.md), the design-token reference.
 
 ## Source layout
 
@@ -44,5 +42,3 @@ node scripts/check-doc-links.mjs
 ```
 
 It prints `OK: <n> relative links in <m> files resolve.` and exits 0, or lists each broken link as `file -> link` and exits 1.
-
-The app is a web app and exports no library API.

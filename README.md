@@ -38,7 +38,7 @@ Colours, type and spacing are defined in [DESIGN.md](DESIGN.md), the design-toke
 Documentation lives in `.trinity/docs/`, starting at `.trinity/docs/index.md`. To check that every relative link in `AGENTS.md` and the docs resolves, run:
 
 ```sh
-node scripts/check-doc-links.mjs
+pnpm docs:check
 ```
 
 It prints `OK: <n> relative links in <m> files resolve.` and exits 0, or lists each broken link as `file -> link` and exits 1.

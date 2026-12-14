@@ -5,3 +5,4 @@
 - Links open with `target="_blank"` and `rel="noopener noreferrer"`.
 - `src/preview/preview.css` styles the rendered output with theme tokens; tables scroll horizontally. The scroll container is not focusable, a known keyboard-access gap.
 - `src/preview/index.test.ts` covers rendering, escaping, link safety and the `package.json` dependency.
+- An empty body renders `<p class="preview-hint">Your rendered note appears here.</p>`, styled by `.preview-hint` in `preview.css`.

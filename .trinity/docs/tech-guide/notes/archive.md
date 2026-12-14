@@ -22,6 +22,8 @@ The store in `src/notes/store.ts` gives a note an optional `archivedAt` timestam
 
 ## Views in the note list
 
+The archive helpers (`archivedTotal`, `changedArchiveIds`, `plural`) are in `src/notes/list-archive.ts`; the Archive and Restore buttons and the batch action are wired in `src/notes/list-actions.ts`.
+
 `mountNoteList` in `src/notes/list.ts` shows one of two views, chosen by a `Notes` / `Archived (n)` toggle group (`aria-pressed`). A fresh mount starts on Notes; the view is not persisted.
 
 - Notes lists unarchived notes. Archived lists archived notes, newest `archivedAt` first, ties broken by `updatedAt`. The count follows `storage` events.

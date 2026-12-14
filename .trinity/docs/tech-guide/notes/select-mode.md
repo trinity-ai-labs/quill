@@ -1,6 +1,6 @@
 # Select mode and bulk archive
 
-`mountNoteList` in `src/notes/list.ts` has a select mode: tick several notes, then archive or restore them in one action. Select mode and the selection live in the `mountNoteList` closure only; nothing is stored. See [archive.md](archive.md) for the archive state itself.
+`mountNoteList` in `src/notes/list.ts` has a select mode, implemented in `src/notes/list-select.ts` (the bulk bar, the root keydown handler and `selectRow`), `list-toast.ts` (the undo toast), `list-archive.ts` (`changedArchiveIds`) and `list-actions.ts`: tick several notes, then archive or restore them in one action. Select mode and the selection live in the `mountNoteList` closure only; nothing is stored. See [archive.md](archive.md) for the archive state itself.
 
 ## Selecting
 

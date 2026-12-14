@@ -15,6 +15,8 @@ flowchart LR
 - `build`: checks out, installs pnpm 10 and Node 22 with the pnpm cache, runs `pnpm install --frozen-lockfile` and `pnpm build`, then uploads `dist/` as the Pages artifact. The build emits asset URLs under `/quill/`.
 - `deploy`: needs `build`, holds `pages: write` and `id-token: write`, and runs `actions/deploy-pages` into the `github-pages` environment.
 
+Every action in the workflow is pinned by full commit SHA with the version in a trailing comment.
+
 A `pages` concurrency group cancels an older run when a newer push arrives. Workflow-level permissions are `contents: read`.
 
 ## Repository setting

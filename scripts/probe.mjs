@@ -1,4 +1,4 @@
-/* global fetch */
+/* global fetch, setTimeout, clearTimeout, AbortSignal */
 // Build Quill, serve the build with `vite preview` on a free port, run the
 // select-mode journey probe against it, and always stop the server.
 //
@@ -9,6 +9,7 @@ import { createServer } from 'node:net';
 import process from 'node:process';
 import console from 'node:console';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { resolveConfig } from 'vite';
 
 const chrome = process.env.CHROME ?? process.env.TRINITY_CHROMIUM_PATH;
 if (!chrome) {
@@ -20,11 +21,27 @@ if (!chrome) {
 }
 
 /** Run a command with inherited stdio; resolve with its exit code. */
-const run = (cmd, args, env = process.env) =>
+let current;
+const run = (cmd, args, env = process.env, deadlineMs = 0) =>
   new Promise((resolve) => {
     const child = spawn(cmd, args, { stdio: 'inherit', env });
-    child.on('error', () => resolve(1));
-    child.on('exit', (code, signal) => resolve(code ?? (signal ? 1 : 0)));
+    current = child;
+    const timer = deadlineMs
+      ? setTimeout(() => {
+          console.error(`${cmd} exceeded ${deadlineMs / 1000}s; killing it`);
+          child.kill('SIGKILL');
+        }, deadlineMs)
+      : undefined;
+    child.on('error', (err) => {
+      console.error(`could not run ${cmd}: ${err.message}`);
+      clearTimeout(timer);
+      resolve(1);
+    });
+    child.on('exit', (code, signal) => {
+      clearTimeout(timer);
+      if (current === child) current = undefined;
+      resolve(code ?? (signal ? 1 : 0));
+    });
   });
 
 const freePort = () =>
@@ -57,9 +74,12 @@ const stopPreview = async () => {
 
 for (const sig of ['SIGINT', 'SIGTERM']) {
   process.on(sig, () => {
+    current?.kill('SIGKILL');
     void stopPreview().then(() => process.exit(130));
   });
 }
+
+await run(chrome, ['--version']);
 
 let code = 1;
 try {
@@ -68,7 +88,8 @@ try {
     code = built;
   } else {
     const port = await freePort();
-    const url = `http://127.0.0.1:${port}/quill/`;
+    const { base } = await resolveConfig({}, 'serve');
+    const url = `http://127.0.0.1:${port}${base}`;
     let exited = false;
     preview = spawn(
       'pnpm',
@@ -84,6 +105,10 @@ try {
       ],
       { stdio: 'inherit', detached: true },
     );
+    preview.on('error', (err) => {
+      console.error(`could not start vite preview: ${err.message}`);
+      exited = true;
+    });
     preview.on('exit', () => {
       exited = true;
     });
@@ -91,7 +116,9 @@ try {
     let ready = false;
     for (let i = 0; i < 120 && !exited && !ready; i++) {
       try {
-        ready = (await fetch(url)).status === 200;
+        ready =
+          (await fetch(url, { signal: AbortSignal.timeout(2000) })).status ===
+          200;
       } catch {
         // not listening yet
       }
@@ -102,7 +129,12 @@ try {
     } else {
       const args = ['probes/select-mode.mjs', url];
       if (process.argv[2]) args.push(process.argv[2]);
-      code = await run('node', args, { ...process.env, CHROME: chrome });
+      code = await run(
+        'node',
+        args,
+        { ...process.env, CHROME: chrome },
+        5 * 60 * 1000,
+      );
     }
   }
 } finally {

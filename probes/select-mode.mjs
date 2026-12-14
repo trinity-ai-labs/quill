@@ -83,6 +83,13 @@ const { sessionId } = await send('Target.attachToTarget', {
 const page = (method, params) => send(method, params, sessionId);
 await page('Page.enable');
 await page('Runtime.enable');
+// New-headless Chrome opens small; pin a desktop viewport so rows are visible.
+await page('Emulation.setDeviceMetricsOverride', {
+  width: 1280,
+  height: 800,
+  deviceScaleFactor: 1,
+  mobile: false,
+});
 function loaded() {
   return new Promise((resolve) => {
     const l = (m) => {
@@ -119,6 +126,7 @@ const HELPERS = `
   };`;
 
 async function click(expr, modifiers = 0) {
+  await js(`(${expr}).scrollIntoView({ block: 'center' })`);
   const [x, y] = await js(`window.__q.center(${expr})`);
   await page('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
   for (const type of ['mousePressed', 'mouseReleased'])
@@ -199,6 +207,11 @@ try {
     'no text selected by shift-click',
     await js('String(getSelection())'),
     '',
+  );
+  check(
+    'select-mode labels are user-select: none',
+    await js(`getComputedStyle(window.__q.label('Two')).userSelect`),
+    'none',
   );
   check('focus after shift-click', await js('window.__q.focus()'), 'select:n4');
 

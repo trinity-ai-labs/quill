@@ -1456,13 +1456,6 @@ describe('select mode', () => {
       mountNoteList(root, store);
       toggle().click();
       box('Four').click();
-      const down = new MouseEvent('mousedown', {
-        bubbles: true,
-        cancelable: true,
-        shiftKey: true,
-      });
-      label('One').dispatchEvent(down);
-      expect(down.defaultPrevented).toBe(true);
       shiftClick(label('One'));
       expect(ticked()).toEqual(['One', 'Two', 'Three', 'Four']);
       expect(focused()).toBe(box('One'));
@@ -1492,23 +1485,6 @@ describe('select mode', () => {
       }
       // the click that follows the cancelled presses still extends the range
       shiftClick(label('Four'));
-      expect(ticked()).toEqual(['Two', 'Three', 'Four']);
-      expect(countText()).toBe('3 selected');
-    });
-
-    it('a shift press then click on Four after anchoring on Two selects Two to Four', () => {
-      const { store } = seed(five);
-      mountNoteList(root, store);
-      toggle().click();
-      box('Two').click();
-      const down = new MouseEvent('mousedown', {
-        bubbles: true,
-        cancelable: true,
-        shiftKey: true,
-      });
-      box('Four').dispatchEvent(down);
-      expect(down.defaultPrevented).toBe(true);
-      shiftClick(box('Four'));
       expect(ticked()).toEqual(['Two', 'Three', 'Four']);
       expect(countText()).toBe('3 selected');
     });

@@ -15,6 +15,7 @@ Quill is a browser notes app: write markdown, see it rendered, keep notes in loc
 - `pnpm dev`: dev server
 - `pnpm build`: typecheck then production build into `dist/` (assets under `/quill/`)
 - `pnpm test`: vitest run
+- `node scripts/check-doc-links.mjs`: checks every relative link in `AGENTS.md` and `.trinity/docs/` resolves; exits 1 and prints `file -> link` for each broken one
 
 ## Guide
 

@@ -31,6 +31,7 @@ Quill is a browser notes app: write markdown, see it rendered, keep notes in loc
 - [Exporting notes](tech-guide/notes/export.md)
 - [Theme toggle](tech-guide/theme/toggle.md)
 - [Deploying to GitHub Pages](tech-guide/deploy/pages.md)
+- [Pull request checks and the gate](tech-guide/deploy/checks.md)
 
 ## Gotchas
 

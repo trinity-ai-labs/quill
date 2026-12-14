@@ -1,1 +1,21 @@
-{ "builds": [{ "root": ".", "discover": ["package.json"] }] }
+{
+  "builds": [
+    {
+      "root": ".",
+      "discover": [
+        "package.json"
+      ],
+      "platform": {
+        "os": "any",
+        "toolchains": [
+          "node"
+        ]
+      },
+      "setup": [
+        {
+          "run": "pnpm install --frozen-lockfile"
+        }
+      ]
+    }
+  ]
+}

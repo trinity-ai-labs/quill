@@ -135,6 +135,8 @@ nav {
   grid-column: 2;
   grid-row: 2;
   min-height: 2.75rem;
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 
 .notes-row .notes-delete {
@@ -142,6 +144,8 @@ nav {
   grid-row: 2;
   justify-self: start;
   min-height: 2.75rem;
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 
 .notes-item {

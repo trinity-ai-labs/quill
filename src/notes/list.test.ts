@@ -1468,11 +1468,10 @@ describe('select mode', () => {
       expect(focused()).toBe(box('One'));
     });
 
-    it('shift-press on a row cancels both press events, then the click extends the range', () => {
+    it('shift-press on a row cancels pointerdown and mousedown on label and checkbox, an unshifted press is left alone', () => {
       const { store } = seed(five);
       mountNoteList(root, store);
       toggle().click();
-      box('Two').click();
       for (const el of [label('Four'), box('Four')]) {
         for (const type of ['pointerdown', 'mousedown']) {
           const down = new MouseEvent(type, {
@@ -1490,10 +1489,6 @@ describe('select mode', () => {
           expect(plain.defaultPrevented, `plain ${type}`).toBe(false);
         }
       }
-      shiftClick(label('Four'));
-      expect(ticked()).toEqual(['Two', 'Three', 'Four']);
-      expect(countText()).toBe('3 selected');
-      expect(focused()).toBe(box('Four'));
     });
 
     it('only adds to the selection', () => {

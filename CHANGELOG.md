@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.3.0 - 2026-12-14
+
+### Fixed
+
+**Shift-click range select no longer highlights text.** In select mode, tick one note and then shift-click another: Quill ticks every note in between. Labels in select mode can no longer be text-selected, and a shift-press on a row is cancelled before the browser can extend a text selection, so a shift-click picks notes and never highlights their titles.
+
+### Improved
+
+**The app now fits your screen.** On a desktop-width window, Quill fills the window and no longer runs taller than it. The sidebar and each pane scroll on their own. Note titles in the sidebar stay on one line and end in an ellipsis when they are too long, instead of breaking into a few characters per line. Each row's **Archive** and **Delete** buttons stay on one line.
+
+**A smaller Tags field.** The Tags label, your tag chips and the Add tag box now sit together on one wrapping row under the editor. The editor takes the space that is left. If you add a lot of tags, the field scrolls instead of pushing the editor down.
+
+**A preview hint and a favicon.** While no note is open, the preview pane says _Your rendered note appears here._ instead of staying blank. Quill also has its own quill-pen icon in the browser tab.
+
+**One address for the live site.** The page now names `https://trinity-ai-labs.github.io/quill/` as its canonical URL.
+
+### For people who clone the repo
+
+The README now explains what Quill is, shows a screenshot and links to the live site. It also lists every script. `pnpm check` runs the format check, lint and typecheck in one go, and `pnpm probe` builds the app, serves it and runs the browser journey probe (you pass the path to a Chromium binary in `CHROME`). `pnpm docs:check` confirms every relative link in the project docs points to a file that exists.
+
+Every pull request to `dev` or a release branch now runs `pnpm check` and `pnpm test`. A gate workflow you start by hand also runs the build and the probe. Every GitHub Action, including those in the Pages deploy, is now pinned to an exact commit.
+
+CHANGELOG.md now has the missing entries for **0.2.2**, a plain-language message when you restore a file that isn't a Quill backup, and **0.2.3**, clearer screen-reader names for **Export all** and **Back up**.
+
 ## 1.2.0 - 2026-11-15
 
 ### New: tidy many notes at once

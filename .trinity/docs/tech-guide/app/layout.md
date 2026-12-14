@@ -1,9 +1,11 @@
 # Project layout and shell
 
 - `src/main.ts` imports `shared/theme.css` and `shared/shell.css`, then renders the two-pane shell into `#app`: a skip link, a `header.app-header` (the "Quill" name plus the theme control mounted from `src/shared/theme.ts`, see `tech-guide/theme/toggle.md`), a `nav` labelled Notes, and a `main` (`data-pane="edit"`) holding Editor and Preview sections.
-- `src/notes/` holds the notes store, title derivation and the note list (`list.ts`, with a persistent `role="alert"` region for storage errors), `src/editor/` holds the editor (`index.ts`), `editor.css` and its tests, and `src/preview/` holds the preview, `preview.css` and its tests.
+- `src/notes/` holds the notes store, title derivation and the note list: `list.ts` (96 lines) is the entry point, `mountNoteList`, and wires the `list-*.ts` modules (`list-context`, `list-toast`, `list-select`, `list-filter`, `list-row`, `list-actions`, `list-archive`, `list-render`); its persistent `role="alert"` region reports storage errors. The tests stay in one `list.test.ts`, `src/editor/` holds the editor (`index.ts`), `editor.css` and its tests, and `src/preview/` holds the preview, `preview.css` and its tests.
 - `main.ts` imports `editor.css` and mounts the editor with the store, `renderMarkdown` and `previewEl`.
 - `src/shared/theme.css` holds the Paper colour, font and text-size tokens as CSS custom properties on `:root`, plus the dark facet, selected by `data-theme`. `shell.css` spans the header across the full grid width.
 - `src/shared/smoke.test.ts` is an environment check for the test setup (vitest with happy-dom).
 - `vite.config.ts` sets `base: '/quill/'`, so built assets load from `/quill/`.
 - `markdown-it` is the markdown renderer dependency.
+- The shell fits the viewport: `shell.css` sets the app height to `100dvh` and the sidebar scrolls internally, so the page itself does not scroll on wide screens.
+- `public/favicon.svg` is the tab icon, linked from `index.html` through `%BASE_URL%`.

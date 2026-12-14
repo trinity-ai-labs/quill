@@ -9,6 +9,11 @@
   white-space: nowrap;
 }
 
+#editor {
+  display: flex;
+  flex-direction: column;
+}
+
 .editor-empty {
   color: var(--foreground);
 }
@@ -16,8 +21,8 @@
 .editor-textarea {
   display: block;
   width: 100%;
-  min-height: 60vh;
-  height: 100%;
+  flex: 1 1 auto;
+  min-height: 8rem;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   background: var(--elevated);
@@ -43,6 +48,10 @@
 @media (max-width: 720px) {
   .pane-toggle {
     display: flex;
+  }
+
+  .editor-textarea {
+    min-height: 40vh;
   }
 }
 
@@ -120,7 +129,13 @@
 
 .tag-field {
   display: flex;
-  flex-direction: column;
+  flex-flow: row wrap;
+  align-items: center;
+  flex-shrink: 0;
+  max-height: 30%;
+  overflow-y: auto;
+  /* room for the 2px focus ring + 2px offset, which the scroller would clip */
+  padding: var(--spacing-1);
   gap: var(--spacing-2);
   margin-top: var(--spacing-2);
 }
@@ -135,13 +150,8 @@
 }
 
 .tag-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-2);
+  display: contents;
   list-style: none;
-  margin: 0;
-  padding: 0;
-  min-width: 0;
 }
 
 .tag-chip {
@@ -184,7 +194,8 @@
 }
 
 .tag-msg {
-  min-height: 1.25rem;
+  flex-basis: 100%;
+  min-height: 0;
   font-size: var(--text-sm);
   color: var(--foreground);
 }

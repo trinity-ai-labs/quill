@@ -2,12 +2,22 @@
   "name": "quill",
   "version": "1.2.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trinity-ai-labs/quill.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck",
+    "probe": "node scripts/probe.mjs",
+    "docs:check": "node scripts/check-doc-links.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.3",

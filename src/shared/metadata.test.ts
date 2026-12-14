@@ -32,4 +32,11 @@ describe('index.html metadata', () => {
     expect(doc.querySelector('meta[property="og:url"]')).toBeNull();
     expect(doc.querySelector('meta[property="og:image"]')).toBeNull();
   });
+
+  it('links an SVG favicon that ships in public/', () => {
+    expect(doc.querySelector('link[rel="icon"]')?.getAttribute('href')).toBe(
+      '%BASE_URL%favicon.svg',
+    );
+    expect(readFileSync('public/favicon.svg', 'utf8')).toContain('<svg');
+  });
 });

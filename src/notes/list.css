@@ -99,7 +99,11 @@ nav {
   list-style: none;
   margin: 0;
   padding: var(--spacing-1);
-  max-height: 60vh;
+}
+
+.notes-list-host {
+  flex: 1 1 auto;
+  min-height: 8rem;
   overflow-y: auto;
 }
 
@@ -110,16 +114,53 @@ nav {
   margin-bottom: var(--spacing-1);
 }
 
+.notes-list li.notes-row {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+}
+
+.notes-row .notes-star {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.notes-row .notes-item {
+  grid-column: 2 / -1;
+  grid-row: 1;
+}
+
+.notes-row .notes-archive,
+.notes-row .notes-restore {
+  grid-column: 2;
+  grid-row: 2;
+  min-height: 2.75rem;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.notes-row .notes-delete {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: start;
+  min-height: 2.75rem;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
 .notes-item {
   flex: 1;
-  min-width: 0;
+  min-width: 8rem;
+  min-height: 2.75rem;
   text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   background: transparent;
   color: var(--foreground);
   border: 0;
   border-left: 3px solid transparent;
   padding: var(--spacing-2) var(--spacing-3);
-  overflow-wrap: anywhere;
 }
 
 .notes-item[aria-current='true'] {
@@ -190,11 +231,7 @@ nav {
 }
 
 @media (max-width: 720px) {
-  .notes-list li {
-    flex-wrap: wrap;
-  }
-
-  .notes-list {
+  .notes-list-host {
     max-height: 30vh;
   }
 
@@ -387,6 +424,10 @@ nav {
   border-radius: var(--radius);
   cursor: pointer;
   overflow-wrap: anywhere;
+  /* Select-mode rows are click targets; a shift-click must never extend a text
+     selection across them. */
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .notes-list li[aria-current='true'] .notes-select-label {

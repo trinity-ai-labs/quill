@@ -1,11 +1,10 @@
 ---
 version: "alpha"
 name: "Quill"
-description: "Quill as the Quill codebase renders it, from the manifest root /quill."
-packageId: "0586b63e-a13d-548c-8d7f-dda1a342ca36"
+description: "The design tokens (colours, type, radii, spacing) of the Quill design system."
 omitted:
   - section: "components"
-    reason: "Trinity settles token axes, never component recipes — a button, a chip and an input are built from the roles and scales this document states, so there is no component token set to write down."
+    reason: "No component tokens are defined; components are built from the roles and scales above."
 colors:
   background: "oklch(0.985 0.004 85)"
   surface: "oklch(0.965 0.005 85)"
@@ -94,10 +93,9 @@ spacing:
 
 Design system **Quill** ships one theme, on a light facet and a dark one.
 
-Trinity renders this file from a design revision a story applies. The values below ARE
-that revision. A later story applying a changed revision shows the difference against
-this file in its pull request, so a hand edit here is reconciled there rather than
-overwritten.
+This file records the design the product is built on. The values below ARE that design.
+A later change to the design shows its difference against this file in its pull
+request, so a hand edit here is reconciled there rather than overwritten.
 
 Every block below carries the colour roles, the `--elevation-*` elevation scale, the `--radius*` shape scale, the `--spacing*`/`--text-*`/`--leading-*` density scale, and the `--duration-*`/`--ease-*` motion scale.
 

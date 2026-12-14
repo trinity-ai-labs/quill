@@ -1456,16 +1456,37 @@ describe('select mode', () => {
       mountNoteList(root, store);
       toggle().click();
       box('Four').click();
-      const down = new MouseEvent('mousedown', {
-        bubbles: true,
-        cancelable: true,
-        shiftKey: true,
-      });
-      label('One').dispatchEvent(down);
-      expect(down.defaultPrevented).toBe(true);
       shiftClick(label('One'));
       expect(ticked()).toEqual(['One', 'Two', 'Three', 'Four']);
       expect(focused()).toBe(box('One'));
+    });
+
+    it('shift-press on a row cancels pointerdown and mousedown on label and checkbox, an unshifted press is left alone', () => {
+      const { store } = seed(five);
+      mountNoteList(root, store);
+      toggle().click();
+      box('Two').click();
+      for (const el of [label('Four'), box('Four')]) {
+        for (const type of ['pointerdown', 'mousedown']) {
+          const down = new MouseEvent(type, {
+            bubbles: true,
+            cancelable: true,
+            shiftKey: true,
+          });
+          el.dispatchEvent(down);
+          expect(down.defaultPrevented, type).toBe(true);
+          const plain = new MouseEvent(type, {
+            bubbles: true,
+            cancelable: true,
+          });
+          el.dispatchEvent(plain);
+          expect(plain.defaultPrevented, `plain ${type}`).toBe(false);
+        }
+      }
+      // the click that follows the cancelled presses still extends the range
+      shiftClick(label('Four'));
+      expect(ticked()).toEqual(['Two', 'Three', 'Four']);
+      expect(countText()).toBe('3 selected');
     });
 
     it('only adds to the selection', () => {

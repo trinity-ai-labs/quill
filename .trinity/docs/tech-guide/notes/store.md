@@ -1,6 +1,6 @@
 # Notes store and list
 
-`src/notes/store.ts` owns note state and persistence; `src/notes/list.ts` renders the note list from it.
+`src/notes/store.ts` owns note state and persistence; `src/notes/list.ts` is the note list's entry point over the `list-*.ts` modules and renders the list from it.
 
 ## Storage
 

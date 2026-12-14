@@ -16,3 +16,8 @@ md.renderer.rules.link_open = (tokens, idx, options, _env, self) => {
 export function renderMarkdown(body: string): string {
   return md.render(body);
 }
+
+/** The quiet hint the preview pane shows while no note is open. */
+export function renderEmptyPreview(): string {
+  return '<p class="preview-hint">Your rendered note appears here.</p>';
+}

@@ -1473,14 +1473,22 @@ describe('select mode', () => {
       mountNoteList(root, store);
       toggle().click();
       box('Two').click();
-      for (const type of ['pointerdown', 'mousedown']) {
-        const down = new MouseEvent(type, {
-          bubbles: true,
-          cancelable: true,
-          shiftKey: true,
-        });
-        label('Four').dispatchEvent(down);
-        expect(down.defaultPrevented, type).toBe(true);
+      for (const el of [label('Four'), box('Four')]) {
+        for (const type of ['pointerdown', 'mousedown']) {
+          const down = new MouseEvent(type, {
+            bubbles: true,
+            cancelable: true,
+            shiftKey: true,
+          });
+          el.dispatchEvent(down);
+          expect(down.defaultPrevented, type).toBe(true);
+          const plain = new MouseEvent(type, {
+            bubbles: true,
+            cancelable: true,
+          });
+          el.dispatchEvent(plain);
+          expect(plain.defaultPrevented, `plain ${type}`).toBe(false);
+        }
       }
       shiftClick(label('Four'));
       expect(ticked()).toEqual(['Two', 'Three', 'Four']);

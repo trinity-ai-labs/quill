@@ -1468,6 +1468,26 @@ describe('select mode', () => {
       expect(focused()).toBe(box('One'));
     });
 
+    it('shift-press on a row cancels both press events, then the click extends the range', () => {
+      const { store } = seed(five);
+      mountNoteList(root, store);
+      toggle().click();
+      box('Two').click();
+      for (const type of ['pointerdown', 'mousedown']) {
+        const down = new MouseEvent(type, {
+          bubbles: true,
+          cancelable: true,
+          shiftKey: true,
+        });
+        label('Four').dispatchEvent(down);
+        expect(down.defaultPrevented, type).toBe(true);
+      }
+      shiftClick(label('Four'));
+      expect(ticked()).toEqual(['Two', 'Three', 'Four']);
+      expect(countText()).toBe('3 selected');
+      expect(focused()).toBe(box('Four'));
+    });
+
     it('only adds to the selection', () => {
       const { store } = seed(five);
       mountNoteList(root, store);

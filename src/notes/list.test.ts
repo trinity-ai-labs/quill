@@ -1472,6 +1472,7 @@ describe('select mode', () => {
       const { store } = seed(five);
       mountNoteList(root, store);
       toggle().click();
+      box('Two').click();
       for (const el of [label('Four'), box('Four')]) {
         for (const type of ['pointerdown', 'mousedown']) {
           const down = new MouseEvent(type, {
@@ -1489,6 +1490,27 @@ describe('select mode', () => {
           expect(plain.defaultPrevented, `plain ${type}`).toBe(false);
         }
       }
+      // the click that follows the cancelled presses still extends the range
+      shiftClick(label('Four'));
+      expect(ticked()).toEqual(['Two', 'Three', 'Four']);
+      expect(countText()).toBe('3 selected');
+    });
+
+    it('a shift press then click on Four after anchoring on Two selects Two to Four', () => {
+      const { store } = seed(five);
+      mountNoteList(root, store);
+      toggle().click();
+      box('Two').click();
+      const down = new MouseEvent('mousedown', {
+        bubbles: true,
+        cancelable: true,
+        shiftKey: true,
+      });
+      box('Four').dispatchEvent(down);
+      expect(down.defaultPrevented).toBe(true);
+      shiftClick(box('Four'));
+      expect(ticked()).toEqual(['Two', 'Three', 'Four']);
+      expect(countText()).toBe('3 selected');
     });
 
     it('only adds to the selection', () => {

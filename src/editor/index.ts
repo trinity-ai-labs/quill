@@ -5,6 +5,8 @@ export interface EditorDeps {
   store: NotesStore;
   render: (body: string) => string;
   previewEl: HTMLElement;
+  /** Markup shown in the preview while no note is open. */
+  emptyHtml?: string;
 }
 
 export interface EditorHandle {
@@ -14,7 +16,7 @@ export interface EditorHandle {
 const DEBOUNCE_MS = 300;
 
 export function mountEditor(root: HTMLElement, deps: EditorDeps): EditorHandle {
-  const { store, render, previewEl } = deps;
+  const { store, render, previewEl, emptyHtml } = deps;
 
   const empty = document.createElement('p');
   empty.className = 'editor-empty';
@@ -64,6 +66,7 @@ export function mountEditor(root: HTMLElement, deps: EditorDeps): EditorHandle {
   tagLabel.textContent = 'Tags';
   const chips = document.createElement('ul');
   chips.className = 'tag-chips';
+  chips.setAttribute('role', 'list');
   const tagInput = document.createElement('input');
   tagInput.type = 'text';
   tagInput.id = 'tag-input';
@@ -142,7 +145,7 @@ export function mountEditor(root: HTMLElement, deps: EditorDeps): EditorHandle {
     tagField.hidden = !has;
     renderChips();
     renderArchived();
-    previewEl.innerHTML = has ? render(textarea.value) : '';
+    previewEl.innerHTML = has ? render(textarea.value) : (emptyHtml ?? '');
   }
 
   function tagsOf(id: string | null): readonly string[] {

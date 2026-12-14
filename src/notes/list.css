@@ -420,6 +420,10 @@ nav {
   border-radius: var(--radius);
   cursor: pointer;
   overflow-wrap: anywhere;
+  /* Select-mode rows are click targets; a shift-click must never extend a text
+     selection across them. */
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .notes-list li[aria-current='true'] .notes-select-label {

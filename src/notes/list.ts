@@ -686,9 +686,17 @@ export function mountNoteList(
       rangeTo(id);
       acted(id);
     });
-    label.addEventListener('mousedown', (e) => {
-      if (e.shiftKey) e.preventDefault(); // no text selection on shift-click
-    });
+    // A shift-press on a row extends the range, never the page's text
+    // selection. Browsers differ on which press event starts the extension
+    // (pointerdown, mousedown), and on whether it starts from the label or the
+    // checkbox, so each is cancelled; the click still follows.
+    const keepSelectionOff = (e: MouseEvent) => {
+      if (e.shiftKey) e.preventDefault();
+    };
+    for (const el of [box, label] as HTMLElement[]) {
+      el.addEventListener('pointerdown', keepSelectionOff);
+      el.addEventListener('mousedown', keepSelectionOff);
+    }
     label.addEventListener('click', (e) => {
       if (!e.shiftKey) return;
       // Handle the range here rather than relying on the browser to forward

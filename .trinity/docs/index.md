@@ -15,7 +15,10 @@ Quill is a browser notes app: write markdown, see it rendered, keep notes in loc
 - `pnpm dev`: dev server
 - `pnpm build`: typecheck then production build into `dist/` (assets under `/quill/`)
 - `pnpm test`: vitest run
-- `node scripts/check-doc-links.mjs`: checks every relative link in `AGENTS.md` and `.trinity/docs/` resolves; exits 1 and prints `file -> link` for each broken one
+- `pnpm lint`, `pnpm typecheck`, `pnpm format:check`: eslint, `tsc --noEmit`, prettier check
+- `pnpm check`: format check, lint and typecheck together
+- `pnpm probe`: builds, serves the build with `vite preview` and drives the select-mode journey on a real Chromium (`CHROME=<chromium> pnpm probe`)
+- `pnpm docs:check`: checks every relative link in `AGENTS.md` and `.trinity/docs/` resolves; exits 1 and prints `file -> link` for each broken one
 
 ## Guide
 

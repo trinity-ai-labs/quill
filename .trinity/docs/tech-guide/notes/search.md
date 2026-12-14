@@ -1,6 +1,6 @@
 # Searching the note list
 
-`src/notes/search.ts` exports `matchesQuery(body, query)`, re-exported from `src/notes/index.ts`. `src/notes/list.ts` uses it to filter the list.
+`src/notes/search.ts` exports `matchesQuery(body, query)`, re-exported from `src/notes/index.ts`. `src/notes/list-filter.ts` uses it to filter the list.
 
 ## Matching
 

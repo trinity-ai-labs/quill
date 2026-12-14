@@ -1,6 +1,6 @@
 # Filtering the note list by tag
 
-`src/notes/list.ts` renders a "Filter by tag" select inside the search region. It composes with the text search in [Searching the note list](search.md) and uses `sameTag` from [Note tags](tags.md).
+`src/notes/list-filter.ts` renders a "Filter by tag" select inside the search region. It composes with the text search in [Searching the note list](search.md) and uses `sameTag` from [Note tags](tags.md).
 
 ## Options
 

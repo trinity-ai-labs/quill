@@ -8,3 +8,6 @@ A test command runs against the services the build declares in `.trinity/structu
 
 | area | must be right | test type | checked by hand | probe tool |
 | --- | --- | --- | --- | --- |
+| notes | store writes, backup merge and range select never lose or mis-tick notes | vitest with happy-dom (`src/notes/*.test.ts`) | layout and wording | `pnpm probe` |
+| editor | autosave never drops typed text | vitest with happy-dom (`src/editor/`) | layout and focus | none: a hand check in the browser is enough |
+| preview | raw HTML is escaped and unsafe links dropped | vitest (`src/preview/index.test.ts`) | styling | none: pure render function, the unit test answers it |

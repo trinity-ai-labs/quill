@@ -29,7 +29,13 @@ const missing = [];
 let checked = 0;
 
 for (const file of files) {
-  const text = stripCode(readFileSync(file, 'utf8'));
+  let text;
+  try {
+    text = stripCode(readFileSync(file, 'utf8'));
+  } catch (err) {
+    missing.push(`${relative(root, file)}: ${err.message}`);
+    continue;
+  }
   for (const match of text.matchAll(/\[[^\]]*\]\(([^)]*)\)/g)) {
     const written = match[1].trim();
     const target = written.split(/\s/)[0];
@@ -38,7 +44,14 @@ for (const file of files) {
     const path = target.split('#')[0].split('?')[0];
     if (path === '') continue;
     checked += 1;
-    if (!existsSync(resolve(dirname(file), decodeURI(path)))) {
+    let decoded;
+    try {
+      decoded = decodeURI(path);
+    } catch {
+      missing.push(`${relative(root, file)} -> ${target}`);
+      continue;
+    }
+    if (!existsSync(resolve(dirname(file), decoded))) {
       missing.push(`${relative(root, file)} -> ${target}`);
     }
   }

@@ -11,6 +11,22 @@ pnpm build    # typecheck, then production build into dist/
 pnpm test     # vitest run
 ```
 
+## Scripts
+
+| Command             | What it does                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| `pnpm dev`          | dev server                                                                                  |
+| `pnpm build`        | typecheck, then production build into `dist/`                                               |
+| `pnpm preview`      | serve the build                                                                             |
+| `pnpm test`         | vitest run                                                                                  |
+| `pnpm lint`         | `eslint .`                                                                                  |
+| `pnpm typecheck`    | `tsc --noEmit`                                                                              |
+| `pnpm format:check` | `prettier --check .`                                                                        |
+| `pnpm check`        | format check, lint and typecheck in order                                                   |
+| `pnpm probe`        | build, serve with `vite preview`, run `probes/select-mode.mjs` in Chromium, stop the server |
+
+`pnpm probe` needs a Chromium binary: `CHROME=/path/to/chromium pnpm probe [screenshot dir]` (falls back to `TRINITY_CHROMIUM_PATH`; exits 2 with a usage message when neither is set). It exits with the probe's exit code. Not run here: the sandbox blocks loopback connections.
+
 Documentation lives in `.trinity/docs/`, starting at `.trinity/docs/index.md`. To check that every relative link in `AGENTS.md` and the docs resolves, run:
 
 ```sh

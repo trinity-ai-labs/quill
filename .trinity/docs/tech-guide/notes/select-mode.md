@@ -6,6 +6,7 @@
 
 - A `Select` toggle turns the mode on. Each row then shows a checkbox with a unique id (`notes-select-<mount>-<n>`, so two lists in one document never collide).
 - Clicking a box ticks one note. Shift-click, or Shift+Space on a focused box, ticks the range from the last acted-on note (the anchor) to the clicked one over the visible rows. With no usable anchor, the click toggles that one note.
+- A shift-press never extends the page's text selection. `pointerdown` and `mousedown` on both the checkbox and its label call `preventDefault` when `shiftKey` is set (browsers differ on which press event and which element starts the extension), and `.notes-select-label` is `user-select: none`. The click still follows and does the range tick. Whether this restores range select on Chrome 159 is unproven on a failing base; it is a defensive fix.
 - A bar shows `N selected` (polite live region), `Select all` (every visible row), the action button and `Cancel`. The action is `Archive` in the Notes view and `Restore` in the Archived view.
 - `Esc` leaves select mode and returns focus to the `Select` toggle. The search box and tag filter clear themselves on `Esc` first and call `preventDefault`; the root handler ignores a prevented event.
 

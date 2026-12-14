@@ -98,6 +98,30 @@ While you search, the list shows how many notes match, for example _3 notes matc
 
 Search only changes which notes the list shows. It never changes or removes a note, and the editor, export and backup still include every note, even while a search is active.
 
+## 0.2.3 - 2026-11-15
+
+### Improved
+
+#### Clearer download buttons for screen-reader users
+
+Screen readers now say what the **Export all** and **Back up** buttons download. **Export all** is announced as giving you a zip of your notes, and **Back up** as giving you a JSON backup file. You no longer have to guess which button gives you which file.
+
+Each spoken name still starts with the label you see on screen. If you use voice control, saying "Export all" or "Back up" still activates the right button. This meets the WCAG 2.5.3 _Label in Name_ accessibility standard (level AA).
+
+The only visible change is that the **Backup** button is now labelled **Back up**. The buttons keep their order and download the same files as before, and **Export all** still turns off once you delete your last note.
+
+## 0.2.2 - 2026-11-15
+
+### Improved
+
+#### Clearer message when you restore the wrong file
+
+If you choose a file in **Restore** that isn't a Quill backup, Quill now says so in plain words: **That file is not a Quill backup.** The old "Restore failed:" wording is gone. Junk text, an HTML page, an empty file and JSON that isn't shaped like a backup all show this message.
+
+The behaviour is the same as before: a file like this changes nothing. Your notes, the note you have selected and what's saved in your browser stay exactly as they were. Pick the right backup file and try again.
+
+Other Restore messages keep their current wording. These are the success summary (`Restore complete: added N, updated N, unchanged N.`), the notice for when your notes can't be saved, and the notices for a file that can't be read or an open note that hasn't been saved yet.
+
 ## 0.2.1 - 2026-11-15
 
 ### Fixed

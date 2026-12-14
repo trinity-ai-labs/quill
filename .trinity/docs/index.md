@@ -8,6 +8,7 @@ Quill is a browser notes app: write markdown, see it rendered, keep notes in loc
 - `notes`, `editor` and `preview` import only from `src/shared/`; only `src/main.ts` composes them.
 - A `*.test.ts` file sits beside the code it covers.
 - Versions come from `package.json` and `pnpm-lock.yaml`.
+- [Tests](rules/tests.md)
 
 ## Commands
 
@@ -30,6 +31,21 @@ Quill is a browser notes app: write markdown, see it rendered, keep notes in loc
 - [Theme toggle](tech-guide/theme/toggle.md)
 - [Deploying to GitHub Pages](tech-guide/deploy/pages.md)
 
-## Rules
+## Gotchas
 
-- [Tests](rules/tests.md)
+- [Vite](gotchas/vite.md)
+- [TypeScript](gotchas/typescript.md)
+- [markdown-it](gotchas/markdown-it.md)
+- [fflate](gotchas/fflate.md)
+- [Vitest and happy-dom](gotchas/vitest-happy-dom.md)
+- [localStorage](gotchas/localstorage.md)
+
+## User guide
+
+- [Writing and managing notes](user-guide/notes/notes.md)
+- [Tags](user-guide/organising/tags.md)
+- [Searching notes](user-guide/organising/search.md)
+- [Archiving and restoring](user-guide/organising/archive.md)
+- [Select mode](user-guide/organising/select-mode.md)
+- [Exporting and backing up](user-guide/settings/export.md)
+- [Theme](user-guide/settings/theme.md)

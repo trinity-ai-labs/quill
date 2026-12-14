@@ -114,6 +114,7 @@ export function mountNoteList(
   });
   const actionsHost = document.createElement('div');
   const listHost = document.createElement('div');
+  listHost.className = 'notes-list-host';
   const statusHost = document.createElement('div');
   statusHost.setAttribute('role', 'status');
   statusHost.className = 'notes-search-status';
@@ -556,11 +557,13 @@ export function mountNoteList(
           ul.append(li);
           continue;
         }
+        li.className = 'notes-row';
         const open = document.createElement('button');
         open.type = 'button';
         open.className = 'notes-item';
         open.dataset.focus = `open:${note.id}`;
         open.textContent = title;
+        open.title = title;
         if (note.id === selectedId) open.setAttribute('aria-current', 'true');
         open.addEventListener('click', () => store.select(note.id));
         const kind = view === 'notes' ? 'archive' : 'restore';

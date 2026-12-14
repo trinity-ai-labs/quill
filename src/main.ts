@@ -6,7 +6,7 @@ import './editor/editor.css';
 import { createNotesStore, mountNoteList } from './notes';
 import { mountEditor } from './editor';
 import type { EditorHandle } from './editor';
-import { renderMarkdown } from './preview';
+import { renderEmptyPreview, renderMarkdown } from './preview';
 import { mountThemeControl } from './shared/theme';
 
 const app = document.getElementById('app');
@@ -38,6 +38,7 @@ if (app) {
       store,
       render: renderMarkdown,
       previewEl,
+      emptyHtml: renderEmptyPreview(),
     });
   }
   if (nav) {

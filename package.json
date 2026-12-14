@@ -32,6 +32,25 @@
         "type": "Web App",
         "label": "Quill"
       }
-    ]
+    ],
+    "run": {
+      "requires": [],
+      "tasks": [],
+      "processes": [
+        {
+          "name": "web",
+          "run": "pnpm run dev --port $PORT --strictPort --host 127.0.0.1",
+          "portVar": "PORT",
+          "kind": "web",
+          "ready": {
+            "http": "/",
+            "timeoutSeconds": 60
+          },
+          "targets": [
+            "Quill"
+          ]
+        }
+      ]
+    }
   }
 }
